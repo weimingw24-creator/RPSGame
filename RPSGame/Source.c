@@ -74,5 +74,26 @@ int printOptions() {
 
 int RPSGame(const char* playera, const char* playerb) {
 
-    return 4;
+    // tie
+    if (strcmp(playera, playerb) == 0) {
+        return 2;
+    }
+
+    // a wins
+    if ((strcmp(playera, "Scissor") == 0 && strcmp(playerb, "Paper") == 0) ||
+        (strcmp(playera, "Paper") == 0 && strcmp(playerb, "Rock") == 0) ||
+        (strcmp(playera, "Rock") == 0 && strcmp(playerb, "Scissor") == 0)) {
+
+        return 1;
+    }
+
+    // b wins
+    if ((strcmp(playera, "Paper") == 0 && strcmp(playerb, "Scissor") == 0) ||
+        (strcmp(playera, "Rock") == 0 && strcmp(playerb, "Paper") == 0) ||
+        (strcmp(playera, "Scissor") == 0 && strcmp(playerb, "Rock") == 0)) {
+
+        return 0;
+    }
+
+    return 3; // invalid input
 }
